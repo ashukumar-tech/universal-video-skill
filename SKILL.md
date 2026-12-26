@@ -26,9 +26,11 @@ Follow this lightweight workflow and read **only** the linked reference modules 
    - Choose color palette, font scale, and contrast → read [references/03-typography-theme.md](references/03-typography-theme.md)
 
 4. **Reuse drop-in templates before writing from scratch**
+   - Animated backdrop + grid → [templates/BackgroundGrid.tsx](templates/BackgroundGrid.tsx)
    - Headlines & hook text → [templates/KineticTitle.tsx](templates/KineticTitle.tsx)
    - Mobile UI / Reels screenshot showcase → [templates/PhoneMockup.tsx](templates/PhoneMockup.tsx)
    - Desktop / GitHub / Web app showcase → [templates/BrowserMockup.tsx](templates/BrowserMockup.tsx)
+   - Safe-zone highlighted captions → [templates/SubtitleBar.tsx](templates/SubtitleBar.tsx)
    - End screen ("Comment KEYWORD") → [templates/CtaOutro.tsx](templates/CtaOutro.tsx)
 
 5. **Add audio / captions (only if requested or audio exists)**

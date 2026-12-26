@@ -1,0 +1,22 @@
+name: Bug Report
+description: Report a broken link, template issue, or agent instruction conflict
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What went wrong?
+      placeholder: Clear description of the error or broken behavior.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which AI agent were you using?
+      placeholder: Claude Code / Gemini / Cursor / Codex / Antigravity
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: Paste the prompt or error message.

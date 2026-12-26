@@ -1,0 +1,29 @@
+name: Feature or Template Request
+description: Suggest a new Remotion template, agent adapter, or video guide
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to add?
+      placeholder: Example - SplitScreenCompare.tsx template or Windsurf adapter
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Category
+      options:
+        - Template (templates/)
+        - Reference Guide (references/)
+        - Agent Adapter (adapters/)
+        - Prompt Recipe (examples/)
+        - Documentation / SEO
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context or example
+      placeholder: Link any inspiration or explain the Reel/demo use case.

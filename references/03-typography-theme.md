@@ -29,6 +29,14 @@ Consistent visual polish beats flashy effects. Pick **one** palette per video an
 - Muted Text: `#86EFAC`
 - Accent: `#22C55E`
 
+### 4. Crimson Obsidian (ARNZO / High-Contrast Tech Reels)
+- Background: `#050507` with subtle red radial glow (`rgba(239, 68, 68, 0.22)`)
+- Surface / Card: `#111116` (border: `rgba(255,255,255,0.10)`)
+- Primary Text: `#F9FAFB`
+- Metallic Secondary: `#D4D4D8`
+- Muted Text: `#A1A1AA`
+- Accent: `#EF4444` (glowing red ring/pill accent)
+
 ## Anti-Patterns to Avoid
 
 - Avoid harsh neon rainbows or low-contrast grey text on dark gradients.

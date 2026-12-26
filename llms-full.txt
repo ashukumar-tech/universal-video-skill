@@ -1,0 +1,42 @@
+# Universal Video Skill — Full LLM Context (`llms-full.txt`)
+
+- Repo: https://github.com/ashukumar-tech/universal-video-skill
+- Purpose: Portable, agent-agnostic Agent Skill for creating programmatic animated videos (9:16 Reels/Shorts and 16:9 demos) in Remotion (React + TypeScript) with Claude Code, Gemini CLI / Work Mode, Cursor, Codex, and Antigravity.
+- Core Pattern: Progressive Disclosure — agents load `SKILL.md` first, then open only the needed `references/*.md` module and reuse `templates/*.tsx`.
+
+## Core Non-Negotiable Rules
+1. Frame-accurate animation only (`useCurrentFrame()` and `useVideoConfig()`). Never use CSS transitions or timers.
+2. Prefer `spring()` for entrances and `interpolate(..., { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })` for opacity/pans.
+3. Always load local assets from `public/` using `<Img src={staticFile('file.png')} />`.
+4. Respect 9:16 safe zones (`top: 180px`, `bottom: 320px`, `right: 140px`, `left: 70px`).
+5. Frame 0 must look compelling — never start from a blank black screen.
+6. Register every composition explicitly in `src/Root.tsx` with `width`, `height`, `fps`, and `durationInFrames`.
+
+## Quick Install
+```bash
+npx create-video@latest --yes --blank my-video
+cd my-video
+npx remotion skills add
+git clone https://github.com/ashukumar-tech/universal-video-skill.git .skills/universal-video-skill
+```
+
+## Available Components (`templates/`)
+- `BackgroundGrid.tsx`: Animated dark/light canvas with subtle grid + radial glow.
+- `KineticTitle.tsx`: Badge + hero headline + subtitle with spring stagger.
+- `PhoneMockup.tsx`: Mobile screenshot frame with subtle zoom.
+- `BrowserMockup.tsx`: Desktop/GitHub screenshot frame with top chrome and URL bar.
+- `SubtitleBar.tsx`: Lower-middle safe-zone caption bar with keyword highlight.
+- `CtaOutro.tsx`: Brand logo + title + `Comment KEYWORD` pill CTA.
+
+## Color Palettes
+- Midnight Dev: bg `#0B0F19`, surface `#111827`, text `#F9FAFB`, accent `#818CF8`
+- Clean Editorial Light: bg `#FAF8F5`, surface `#FFFFFF`, text `#111827`, accent `#0F766E`
+- Signal Green: bg `#070B09`, surface `#0F1713`, text `#F0FDF4`, accent `#22C55E`
+- ARNZO Red/Black: bg `#050507`, surface `#111116`, text `#F9FAFB`, muted `#A1A1AA`, accent `#EF4444`
+
+## FAQ
+- **Does it work with Gemini?** Yes — see `adapters/gemini.md`. Point Gemini to `.skills/universal-video-skill/SKILL.md`.
+- **Does it work with Claude Code?** Yes — clone into `.claude/skills/universal-video-skill`.
+- **Does it support custom logos and real screenshots?** Yes — place assets in `public/` and reference them with `staticFile()`.
+- **Does it support both vertical Reels and horizontal YouTube demos?** Yes — `1080x1920` (`references/02-reels-9x16.md`) and `1920x1080` (`references/07-landscape-16x9.md`).
+- **License?** MIT (free for personal and commercial skill usage; verify Remotion's upstream license separately).

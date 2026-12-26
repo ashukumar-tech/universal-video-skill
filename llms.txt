@@ -1,0 +1,47 @@
+# Universal Video Skill
+
+> Modular, agent-agnostic **Agent Skill** (`SKILL.md` + interlinked Markdown guides + drop-in React/Remotion templates) for generating frame-accurate animated **9:16 Instagram Reels, YouTube Shorts, TikToks, and 16:9 product demos** using code — compatible with **Claude Code, Gemini CLI / Work Mode, Cursor, OpenAI Codex, and Antigravity**.
+
+- Repository: https://github.com/ashukumar-tech/universal-video-skill
+- Author: Ashu Kumar / ARNZO (`https://arnzo.com`)
+- License: MIT
+
+## Entry Points
+
+- [SKILL.md](SKILL.md): Primary router for AI coding agents (Progressive Disclosure pattern).
+- [AGENTS.md](AGENTS.md): Universal working agreement for multi-agent environments.
+- [README.md](README.md): Full overview, comparison matrix, quick start, and FAQ.
+- [llms-full.txt](llms-full.txt): Consolidated single-file reference for LLM indexing.
+
+## Reference Modules
+
+- [references/01-motion-rules.md](references/01-motion-rules.md): Spring presets, safe `interpolate()`, staggered choreography, transitions.
+- [references/02-reels-9x16.md](references/02-reels-9x16.md): `1080x1920` safe zones, 5-beat high-retention Reel formula.
+- [references/03-typography-theme.md](references/03-typography-theme.md): Dark, Light, Signal Green, and ARNZO Red/Black palettes + font scales.
+- [references/04-assets-framing.md](references/04-assets-framing.md): `staticFile()`, `<Img>`, brand logo handling, screenshot framing.
+- [references/05-audio-captions.md](references/05-audio-captions.md): Voiceover sync, BGM ducking/fade, readable animated captions.
+- [references/06-render-debug.md](references/06-render-debug.md): `Root.tsx` setup, Remotion Studio preview, MP4 export, common fixes.
+- [references/07-landscape-16x9.md](references/07-landscape-16x9.md): `1920x1080` YouTube and GitHub README product demo layouts.
+
+## Templates (Remotion + TypeScript)
+
+- [templates/BackgroundGrid.tsx](templates/BackgroundGrid.tsx): Subtle animated grid + radial brand glow backdrop.
+- [templates/KineticTitle.tsx](templates/KineticTitle.tsx): Staggered badge, hero headline, and subtitle.
+- [templates/PhoneMockup.tsx](templates/PhoneMockup.tsx): Vertical mobile frame with Ken Burns zoom.
+- [templates/BrowserMockup.tsx](templates/BrowserMockup.tsx): Sleek browser chrome frame with URL bar.
+- [templates/SubtitleBar.tsx](templates/SubtitleBar.tsx): Safe-zone word-highlighted caption bar.
+- [templates/CtaOutro.tsx](templates/CtaOutro.tsx): Logo + `Comment KEYWORD` Auto-DM outro.
+
+## Agent Adapters
+
+- [adapters/claude.md](adapters/claude.md)
+- [adapters/gemini.md](adapters/gemini.md)
+- [adapters/cursor.md](adapters/cursor.md)
+- [adapters/codex.md](adapters/codex.md)
+- [adapters/antigravity.md](adapters/antigravity.md)
+
+## Examples & Credits
+
+- [examples/sample-prompts.md](examples/sample-prompts.md): Copy-paste prompt recipes.
+- [examples/arnzo-reel-prompt.md](examples/arnzo-reel-prompt.md): Ready-to-run faceless Reel script & Gemini prompt.
+- [CREDITS.md](CREDITS.md): Upstream open-source attribution.
