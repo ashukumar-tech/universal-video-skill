@@ -99,14 +99,18 @@ universal-video-skill/
 │   ├── 04-assets-framing.md    # Logos, real screenshots, staticFile(), <Img>
 │   ├── 05-audio-captions.md    # Voiceover sync, BGM ducking, caption bars
 │   ├── 06-render-debug.md      # Root.tsx, preview, MP4 export, bug fixes
-│   └── 07-landscape-16x9.md    # 1920x1080 YouTube & GitHub README demos
-├── templates/                  # 6 drop-in Remotion React/TypeScript components
+│   ├── 07-landscape-16x9.md    # 1920x1080 YouTube & GitHub README demos
+│   ├── 08-papercut-collage-style.md      # Tactile Paper-Cut collage & stop-motion kit
+│   ├── 09-visual-archetypes-and-audio.md # 10 viral archetypes + local TTS/SFX engine
+│   └── 10-viral-hooks-vault.md           # 8 proven viral hooks & daily Reel engine
+├── templates/                  # 7 drop-in Remotion React/TypeScript components
 │   ├── BackgroundGrid.tsx      # Drifting subtle grid + ambient radial glow
 │   ├── KineticTitle.tsx        # Staggered badge + hero headline + subtitle
 │   ├── PhoneMockup.tsx         # Vertical mobile frame with Ken Burns zoom
 │   ├── BrowserMockup.tsx       # Chrome-style browser frame with URL bar
 │   ├── SubtitleBar.tsx         # Safe-zone caption bar with keyword highlight
-│   └── CtaOutro.tsx            # Brand logo + "Comment KEYWORD" Auto-DM outro
+│   ├── CtaOutro.tsx            # Brand logo + "Comment KEYWORD" Auto-DM outro
+│   └── PaperCutKit.tsx         # Torn paper cards, masking tape, SVG doodles & wipes
 ├── adapters/                   # 1-minute setup guides per AI tool
 └── examples/
     ├── sample-prompts.md       # Copy-paste prompt recipes

@@ -22,6 +22,9 @@
 - [references/05-audio-captions.md](references/05-audio-captions.md): Voiceover sync, BGM ducking/fade, readable animated captions.
 - [references/06-render-debug.md](references/06-render-debug.md): `Root.tsx` setup, Remotion Studio preview, MP4 export, common fixes.
 - [references/07-landscape-16x9.md](references/07-landscape-16x9.md): `1920x1080` YouTube and GitHub README product demo layouts.
+- [references/08-papercut-collage-style.md](references/08-papercut-collage-style.md): Tactile Paper-Cut collage style, stop-motion wiggle, editorial fonts, texture generator.
+- [references/09-visual-archetypes-and-audio.md](references/09-visual-archetypes-and-audio.md): 10 viral visual archetypes + zero-cost local TTS (`Kokoro`, `edge-tts`, `IndicF5`, `Chatterbox`, `Qwen3-TTS`), `faster-whisper` sync, procedural SFX.
+- [references/10-viral-hooks-vault.md](references/10-viral-hooks-vault.md): 8 proven viral hook formulas & daily GitHub trend-to-Reel workflow.
 
 ## Templates (Remotion + TypeScript)
 
@@ -31,6 +34,7 @@
 - [templates/BrowserMockup.tsx](templates/BrowserMockup.tsx): Sleek browser chrome frame with URL bar.
 - [templates/SubtitleBar.tsx](templates/SubtitleBar.tsx): Safe-zone word-highlighted caption bar.
 - [templates/CtaOutro.tsx](templates/CtaOutro.tsx): Logo + `Comment KEYWORD` Auto-DM outro.
+- [templates/PaperCutKit.tsx](templates/PaperCutKit.tsx): Torn paper cards, masking tape, SVG doodles, paper wipe transitions & tactile film overlay.
 
 ## Agent Adapters
 

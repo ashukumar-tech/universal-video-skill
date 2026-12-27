@@ -2,6 +2,14 @@
 
 All notable changes to `universal-video-skill` are documented here.
 
+## [2.0.0] — 2026-12-27
+
+### Added
+- **Paper-Cut Collage & Editorial Kinetic Style** (`references/08-papercut-collage-style.md`) + procedural texture & die-cut sticker script.
+- **Drop-in `templates/PaperCutKit.tsx`** (`TornPaperCard`, `MaskingTape`, `MarkerUnderline`, `DoodleSparks`, `DoodleArrow`, `PaperWipeTransition`, `TactileFilmOverlay`, `useStopMotionWiggle`).
+- **Master Router v2.0 — 10 Viral Visual Archetypes & Zero-Cost Local Audio/SFX Pipeline** (`references/09-visual-archetypes-and-audio.md`).
+- **8 Proven Viral Hook Formulas & Daily Trend-to-Reel Engine** (`references/10-viral-hooks-vault.md`).
+
 ## [1.1.0] — 2026-12-26
 
 ### Added

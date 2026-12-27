@@ -51,6 +51,12 @@ Follow this lightweight workflow and read **only** the linked reference modules 
 
 ---
 
+## v2.0 Modules (Visual Archetypes, Paper-Cut & Hooks)
+
+- **10 Viral Visual Archetypes + Zero-Cost Audio/SFX Pipeline** → [references/09-visual-archetypes-and-audio.md](references/09-visual-archetypes-and-audio.md)
+- **Paper-Cut Collage & Editorial Kinetic Style (stop-motion wiggle, torn paper, doodles)** → [references/08-papercut-collage-style.md](references/08-papercut-collage-style.md) + [templates/PaperCutKit.tsx](templates/PaperCutKit.tsx)
+- **8 Proven Viral Hook Formulas & Daily Repo-to-Reel Engine** → [references/10-viral-hooks-vault.md](references/10-viral-hooks-vault.md)
+
 ## Need Examples or Agent Setup?
 
 - Copy-paste prompt recipes → [examples/sample-prompts.md](examples/sample-prompts.md)
