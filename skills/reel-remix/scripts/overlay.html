@@ -1,0 +1,31 @@
+<meta charset=utf-8><style>
+body{margin:0;overflow:hidden;background:#1d2025}
+div,img{position:absolute;box-sizing:border-box}
+.a{font-family:A,Anton,sans-serif;text-transform:uppercase;line-height:1.05}
+.s{font-family:S,serif;font-style:italic;line-height:1.05}
+.cap{left:0;width:720px;text-align:center;color:#f4efe4;text-shadow:0 3px 14px #000a}
+.card{background:#f8f5ec;border-radius:12px;text-align:center;box-shadow:0 8px 20px #0006;color:#1d1a17}
+</style><div id=c style="left:0;top:0"></div><script>
+// All coordinates are in a 720x1280 design space.
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-cl(x))**3,back=x=>{x=cl(x)-1;return 1+2.7*x**3+1.7*x*x};
+let CFG;
+window.setup=async cfg=>{CFG=cfg;const f=cfg.fonts||{};
+ for(const[n,k,st]of[['A','bold','normal'],['S','serif','italic']])if(f[k]){const F=new FontFace(n,`url("${f[k]}")`,{style:st});await F.load();document.fonts.add(F)}
+ c.style.zoom=cfg.width/720};
+const on=(o,t)=>t>=o.at&&t<(o.end??1e9);
+window.seek=async(i,t)=>{const s=CFG.segments[i],O=CFG.accent||'#d9532c';let h='';
+ const shot=[...s.shots].reverse().find(q=>t>=q.at)||s.shots[0],k=shot.scale+(shot.drift||0)*(t-shot.at),[fx,fy]=s.face;
+ h+=`<img src="${s.photo}" style="left:${shot.to[0]-fx*k}px;top:${shot.to[1]-fy*k}px;transform-origin:0 0;transform:scale(${k})">`;
+ for(const o of s.stickers||[])if(on(o,t)){const r=1-ease((t-o.at)/.3),[dx,dy]=o.from||[0,0];
+  h+=`<img src="${o.img}" style="left:${o.x+dx*r}px;top:${o.y+dy*r}px;width:${o.w}px">`}
+ for(const o of s.badges||[])if(on(o,t))h+=`<div style="left:${o.x}px;top:${o.y}px;width:170px;height:170px;border-radius:50%;background:${O};color:#fff;text-align:center;transform:scale(${back((t-o.at)/.3)})"><div class=a style="position:static;font-size:80px;margin-top:14px">${o.n}</div><div class=a style="position:static;font-size:30px">${o.label}</div></div>`;
+ for(const o of s.cards||[])if(on(o,t))h+=`<div class=card style="left:${o.x}px;top:${o.y}px;width:270px;height:170px;padding-top:12px;transform:rotate(${o.rot||0}deg) scale(${back((t-o.at)/.3)})"><div class=s style="position:static;font-size:58px;color:${O}">${o.top}</div><div class=a style="position:static;font-size:68px">${o.bottom}</div></div>`;
+ const p=s.plan;if(p&&on(p,t)){const up=(1-ease((t-p.at)/.4))*600;
+  h+=`<div class=card style="left:70px;top:${800+up}px;width:580px;height:205px;overflow:hidden"><div style="left:8px;top:8px;width:564px;height:52px;background:${O}"></div><div class=a style="left:24px;top:8px;font-size:44px;color:#fff">${p.title}</div>`;
+  p.steps.forEach((q,n)=>{const x=65+n*(450/Math.max(1,p.steps.length-1))*.8;h+=`<div style="left:${x}px;top:75px;width:80px;height:80px;border-radius:50%;background:${O};color:#fff;text-align:center"><div class=a style="position:static;font-size:40px;margin-top:6px">${n+1}</div><div class=a style="position:static;font-size:15px">${q.label}</div></div>`;
+   if(t>=q.at)h+=`<div style="left:${x+58}px;top:66px;width:36px;height:36px;border-radius:50%;background:#1d1a17;color:#fff;font:bold 26px/36px sans-serif;text-align:center">✓</div>`});
+  h+='</div>';for(const g of p.hands||[])h+=`<img src="${g.img}" style="left:${g.x}px;top:${g.y+up}px;width:${g.w}px">`}
+ for(const[a,b,txt,cls,size]of s.captions||[])if(t>=a&&t<b)h+=`<div class="cap ${cls}" style="top:${s.captionY||930}px;font-size:${size}px;transform:scale(${.75+.25*back((t-a)/.22)})">${txt}</div>`;
+ for(const a of s.wipes||[])if(t>=a&&t<a+.2)h+=`<div style="left:${-720+(t-a)/.2*1440}px;top:0;width:720px;height:1280px;background:${O}"></div>`;
+ c.innerHTML=h;await Promise.all([...document.images].map(x=>x.decode()))};
+</script>

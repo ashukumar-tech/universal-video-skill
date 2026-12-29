@@ -57,6 +57,10 @@ Follow this lightweight workflow and read **only** the linked reference modules 
 - **Paper-Cut Collage & Editorial Kinetic Style (stop-motion wiggle, torn paper, doodles)** → [references/08-papercut-collage-style.md](references/08-papercut-collage-style.md) + [templates/PaperCutKit.tsx](templates/PaperCutKit.tsx)
 - **8 Proven Viral Hook Formulas & Daily Repo-to-Reel Engine** → [references/10-viral-hooks-vault.md](references/10-viral-hooks-vault.md)
 
+## Copying a Reference Reel
+
+- Recreate a shared reel, or swap in a new person's photo (Python, no Remotion) → [skills/reel-remix/SKILL.md](skills/reel-remix/SKILL.md)
+
 ## Need Examples or Agent Setup?
 
 - Copy-paste prompt recipes → [examples/sample-prompts.md](examples/sample-prompts.md)
