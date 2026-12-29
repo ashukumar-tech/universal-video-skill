@@ -172,5 +172,10 @@ Yes — released under the [MIT License](LICENSE). Note that Remotion itself has
 
 <p align="center">
   Built by <strong><a href="https://github.com/ashukumar-tech">Ashu Kumar</a></strong> • <a href="https://arnzo.com">ARNZO</a><br />
+  Part of the ARNZO Open-Source Agent Skills Suite:
+  <a href="https://github.com/ashukumar-tech/universal-horror-reel-skill">universal-horror-reel-skill</a> •
+  <a href="https://github.com/ashukumar-tech/universal-game-skill">universal-game-skill</a> •
+  <a href="https://github.com/ashukumar-tech/antigravity-unlimited-kit">antigravity-unlimited-kit</a> •
+  <a href="https://github.com/ashukumar-tech/universal-seo-skill">universal-seo-skill</a><br />
   <sub>If this repo helped you ship better videos or level up your AI workflow, drop a ⭐ <strong>Star</strong>!</sub>
 </p>
