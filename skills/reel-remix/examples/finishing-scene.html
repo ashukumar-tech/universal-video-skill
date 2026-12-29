@@ -1,0 +1,83 @@
+<!doctype html><meta charset=utf-8><style>
+<!-- Finish-level reference (one 4 s scene). Serve skills/reel-remix over HTTP after `npm install three` in scripts/; needs the Anton font; drive with seek(seconds) once window.ready is true. -->
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}canvas{position:absolute;left:0;top:0}
+#ui{position:absolute;inset:0;text-align:center;font-family:Anton}
+.t{display:inline-block;font-size:96px;padding:4px 36px 8px;box-shadow:0 14px 30px #000a;clip-path:polygon(0 6%,4% 0,30% 5%,55% 1%,80% 6%,100% 0,98% 45%,100% 100%,72% 95%,45% 100%,20% 94%,0 100%,2% 55%);margin:-4px}
+.w{display:inline-block;background:#f7f3ea;color:#14100d;font-size:62px;padding:2px 20px;margin:6px;box-shadow:0 8px 18px #000b}
+.w.k{display:block;width:max-content;margin:6px auto;background:#ffd21e;font-size:104px;padding:4px 30px;transform:rotate(-1.5deg)}
+</style><canvas id=grain style="display:none"></canvas><div id=ui></div>
+<script type=importmap>{"imports":{"three":"../scripts/node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import * as THREE from 'three';
+import {RoomEnvironment} from '../scripts/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from '../scripts/node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {EffectComposer} from '../scripts/node_modules/three/examples/jsm/postprocessing/EffectComposer.js';
+import {RenderPass} from '../scripts/node_modules/three/examples/jsm/postprocessing/RenderPass.js';
+import {BokehPass} from '../scripts/node_modules/three/examples/jsm/postprocessing/BokehPass.js';
+import {UnrealBloomPass} from '../scripts/node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from '../scripts/node_modules/three/examples/jsm/postprocessing/ShaderPass.js';
+import {OutputPass} from '../scripts/node_modules/three/examples/jsm/postprocessing/OutputPass.js';
+const W=1080,H=1920,R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(W,H);document.body.prepend(R.domElement);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,W/H,.1,80);S.background=new THREE.Color('#100c0a');S.fog=new THREE.Fog('#100c0a',16,40);
+S.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.35;
+const L=(c,i,x,y,z,sh)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);if(sh){l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.radius=6;Object.assign(l.shadow.camera,{left:-8,right:8,top:8,bottom:-8})}S.add(l);return l};
+L('#ffd9ae',2.6,4,8,5,true);L('#6f9bff',1.2,-7,4,-4);L('#ff7a3c',1.4,6,3,-6);
+const add=(g,m,x=0,y=0,z=0,p=S)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const std=(c,r=.45,me=0,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:me,...o});
+const box=(w,h,d,m,x,y,z,p,r=.08)=>add(new RoundedBoxGeometry(w,h,d,4,Math.min(r,d/2.2,h/2.2)),m,x,y,z,p);
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=16;return t}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const decal=(w,h,t,x,y,z,p)=>add(new THREE.PlaneGeometry(w,h),std('#fff',.55,0,{map:t,transparent:true,envMapIntensity:.4}),x,y,z,p);
+let comp,bokeh,key,blocks=[],tag,bits=[],star;
+async function build(){await document.fonts.load('100px Anton');
+ // glossy wooden desk
+ const wood=tex(1024,1024,(g,w,h)=>{g.fillStyle='#4a2c19';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.strokeStyle=`rgba(${rnd()>.5?'20,9,3':'150,95,55'},${.05+rnd()*.18})`;g.lineWidth=1+rnd()*4;const y=rnd()*h;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w/3,y+rnd()*14-7,w*.66,y+rnd()*14-7,w,y);g.stroke()}});
+ wood.wrapS=wood.wrapT=THREE.RepeatWrapping;wood.repeat.set(4,4);
+ add(new THREE.PlaneGeometry(50,50),std('#fff',.22,.15,{map:wood})).rotation.x=-Math.PI/2;
+ // back wall shelves and warm lamps for bokeh
+ for(let y of[2.2,4.6,7])box(30,.18,1.2,std('#2a1b12',.6),0,y,-11);
+ for(let i=0;i<90;i++){const h=.6+rnd()*1.3;box(.18+rnd()*.3,h,.7,std(['#8c3b22','#1f4a45','#c9a25a','#31394f','#d8cdb8'][i%5],.5),-11+rnd()*22,[2.3,4.7,7.1][i%3]+h/2,-11)}
+ for(let i=0;i<26;i++)add(new THREE.SphereGeometry(.07,10,10),new THREE.MeshBasicMaterial({color:new THREE.Color(i%4?'#ffb060':'#7fb4ff').multiplyScalar(5)}),-10+rnd()*20,3+rnd()*9,-9-rnd()*3);
+ // stacked building blocks
+ [['GIT','#d9582f','01'],['DOCKER','#2d5f9e','02'],['AI MODEL','#2f6b57','03']].forEach(([n,c,no],i)=>{const g=new THREE.Group();S.add(g);
+  box(3.5-(i*.25),.92,1.7,std(c,.32,.1),0,0,0,g,.14);
+  decal(3.1-(i*.25),.78,tex(1024,256,(x,w,h)=>{x.fillStyle='#f7f1e4';x.textBaseline='middle';x.font='170px Anton';x.textAlign='left';x.fillText(n,200,h/2+8);x.globalAlpha=.6;x.font='100px Anton';x.fillText(no,40,h/2+8)}),0,0,.856,g);
+  for(let k=0;k<4-i*0;k++)add(new THREE.CylinderGeometry(.2,.2,.12,32),std(c,.32,.1),-1.05+k*.7,.52,0,g);
+  g.userData={y:.46+i*1.06,at:.35+i*.55,ry:[.07,-.1,.06][i]};blocks.push(g)});
+ // hanging price tag
+ tag=new THREE.Group();S.add(tag);box(1.35,1.9,.09,std('#e9c98a',.7),0,-1.2,0,tag,.04);
+ decal(1.25,1.75,tex(512,720,(x,w)=>{x.textAlign='center';x.fillStyle='#3a2614';x.font='90px Anton';x.fillText('PRICE',w/2,200);x.fillStyle='#14100d';x.font='330px Anton';x.fillText('₹0',w/2,520);x.font='60px Anton';x.fillText('THE LIST · CC0',w/2,650);x.beginPath();x.arc(w/2,60,30,0,7);x.fill()}),0,-1.2,.052,tag);
+ add(new THREE.CylinderGeometry(.015,.015,8,8),std('#ddd',.3,.8),0,3.7,0,tag);
+ // gear mascot
+ const sh=new THREE.Shape();for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,r=(i%4<2)?.62:.45;sh[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}const hole=new THREE.Path();hole.absarc(0,0,.17,0,7,true);sh.holes.push(hole);
+ const gg=new THREE.ExtrudeGeometry(sh,{depth:.18,bevelThickness:.05,bevelSize:.04,bevelSegments:4});gg.center();star=add(gg,std('#ffbf2e',.18,.85),0,0,0);
+ // props on desk
+ const mug=add(new THREE.CylinderGeometry(.55,.48,1.05,48),std('#e8e0d0',.25),-2.9,.53,-.6);add(new THREE.TorusGeometry(.32,.09,16,32),mug.material,-3.45,.6,-.6);
+ add(new THREE.CylinderGeometry(.09,.09,2.6,16),std('#1d1d22',.3,.6),2.3,.1,1.9).rotation.set(0,0,Math.PI/2+0);
+ const lap=box(3.6,.14,2.4,std('#3b3f46',.3,.8),2.9,.08,-2.6);lap.rotation.y=-.45;const scr=box(3.6,2.3,.1,std('#1a1d22',.3,.7),2.35,1.25,-3.65);scr.rotation.set(-.1,-.45,0);
+ decal(3.35,2.05,tex(1024,640,(x,w,h)=>{x.fillStyle='#0b1017';x.fillRect(0,0,w,h);x.font='42px DejaVu Sans Mono';['$ git init','$ docker build .','$ python train.py','✓ built from scratch'].forEach((l,i)=>{x.fillStyle=i==3?'#b6ff3b':'#8fd0ff';x.fillText(l,50,100+i*90)})}),0,0,.056,scr).material.emissive.set('#111a22');
+ for(let i=0;i<70;i++){const b=add(new THREE.PlaneGeometry(.13,.08),std(i%3?'#f4efe4':'#ff6b2c',.6,0,{side:THREE.DoubleSide}),-4+rnd()*8,rnd()*8,-3+rnd()*6);b.userData={y:b.position.y,s:.3+rnd()};bits.push(b)}
+ comp=new EffectComposer(R);comp.renderTarget1.samples=comp.renderTarget2.samples=4;
+ comp.addPass(new RenderPass(S,cam));bokeh=new BokehPass(S,cam,{focus:9,aperture:.0028,maxblur:.011});comp.addPass(bokeh);
+ comp.addPass(new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.45,.5,.92));comp.addPass(new OutputPass());
+ comp.addPass(new ShaderPass({uniforms:{tDiffuse:{value:null},t:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`uniform sampler2D tDiffuse;uniform float t;varying vec2 v;void main(){vec2 d=v-.5;float a=dot(d,d)*.006;vec3 c=vec3(texture2D(tDiffuse,v+d*a).r,texture2D(tDiffuse,v).g,texture2D(tDiffuse,v-d*a).b);c*=1.-.75*smoothstep(.12,.55,dot(d*vec2(1.2,.95),d*vec2(1.2,.95)));c+=(fract(sin(dot(v*(t+1.),vec2(12.98,78.23)))*43758.5)-.5)*.035;c=mix(c,c*vec3(1.05,1.,.93),.6);gl_FragColor=vec4(c,1.);}`}));
+ window.ready=true}
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-(1-cl(x))**3,back=x=>{x=cl(x)-1;return 1+2.4*x**3+1.4*x*x};
+window.seek=t=>{
+ blocks.forEach(g=>{const d=g.userData,u=cl((t-d.at)/.4),land=t-d.at-.4,sq=land>0?Math.exp(-land*14)*Math.sin(land*34)*.12:0;g.visible=t>d.at;g.position.set(0,d.y+(1-u*u)*7,0);g.rotation.set(0,d.ry+(1-u)*.9,(1-u)*.25);g.scale.set(1+sq,1-sq,1+sq)});
+ tag.position.set(1.95,4.95+(1-back((t-2.1)/.6))*5,.75);tag.rotation.set(0,-.25+Math.sin(t*2)*.12,Math.sin(t*3.1)*.07*Math.exp(-(t-2.7)*.6));tag.visible=t>2.1;
+ star.position.set(-1.6+Math.sin(t*1.4)*.15,4.5+Math.sin(t*2.2)*.18,.7);star.rotation.set(.25,t*1.6,t);
+ bits.forEach(b=>{b.position.y=(b.userData.y-t*b.userData.s+16)%8;b.rotation.set(t*2*b.userData.s,t,t*3*b.userData.s)});
+ const k=eo(t/4),shake=[.75,1.3,1.85].reduce((a,x)=>a+(t>x?Math.exp(-(t-x)*12)*Math.sin((t-x)*70)*.09:0),0);
+ cam.position.set(3.4-4.6*k,6.4-2*k+shake,17-3*k);const at=new THREE.Vector3(0,1.9+shake,0);cam.lookAt(at);
+ bokeh.uniforms.focus.value=cam.position.distanceTo(new THREE.Vector3(0,2,.8));comp.passes.at(-1).uniforms.t.value=t;comp.render();
+ let h='<div style="position:absolute;top:150px;left:0;right:0">';
+ [['APNA KHUD KA','#e2633a','#fff',.1,-2],['BANAO','#f7f3ea','#14100d',.3,1.5]].forEach(([s,bg,fg,at,r],i)=>{if(t>at)h+=`<div class=t style="background:${bg};color:${fg};font-size:${i?150:96}px;transform:scale(${1.6-.6*back((t-at)/.3)}) rotate(${r}deg)">${s}</div><br>`});
+ h+='</div><div style="position:absolute;left:0;right:0;top:1450px">';
+ const cap=[...[[.75,'apna','GIT'],[1.3,'apna','DOCKER'],[1.85,'apna','AI MODEL'],[2.7,'bilkul','FREE LIST']]].reverse().find(c=>t>=c[0]);
+ if(cap)h+=`<span class=w>${cap[1]}</span><span class="w k" style="transform:rotate(-1.5deg) scale(${.7+.3*back((t-cap[0])/.22)})">${cap[2]}</span>`;
+ ui.innerHTML=h+'</div>'};
+build();
+</script>
