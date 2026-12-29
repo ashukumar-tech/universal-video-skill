@@ -10,6 +10,8 @@ description: Write viral-style Hinglish reel hooks and scripts, render new 3D-st
 Read [references/boring-video-mistakes.md](references/boring-video-mistakes.md) first and check against it before delivering.
 Finish level to aim for: [examples/finishing-scene.html](examples/finishing-scene.html). For Gemini: [references/gemini-prompt.md](references/gemini-prompt.md).
 
+Every reel gets a style chosen from its idea: [references/style-per-idea.md](references/style-per-idea.md).
+
 1. Research the topic on primary sources (repo page first).
 2. Write hooks and script: [references/hooks-and-scripts.md](references/hooks-and-scripts.md). Send it and wait for the audio.
 3. Plan one prop per beat: [references/style-3d.md](references/style-3d.md).
