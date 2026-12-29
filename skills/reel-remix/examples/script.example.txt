@@ -1,0 +1,4 @@
+Ruko! Tutorial dekhna band karo.
+GitHub pe ek repo hai, Build Your Own X.
+Apna Git, apna Docker, apna AI model, khud banao.
+Link chahiye? Comment karo BUILD.

@@ -1,9 +1,30 @@
 ---
 name: reel-remix
-description: Recreate a reference vertical reel (Hinglish kinetic captions, gloved-hand stickers, numbered badges, comment CTA) with the user's own photos and audio. Use when the user shares a reel to copy, asks to swap the person in a reel, or says "ideas" for this style of reel.
+description: Write viral-style Hinglish reel hooks and scripts, render new 3D-style reels from the user's voiceover, or recreate a reference vertical reel (Hinglish kinetic captions, gloved-hand stickers, numbered badges, comment CTA) with the user's own photos and audio. Use when the user shares a reel to copy, asks to swap the person in a reel, or says "ideas" for this style of reel.
 ---
 
 # Reel Remix
+
+## New reel from a topic (main workflow)
+
+1. Research the topic on primary sources (repo page first).
+2. Write hooks and script: [references/hooks-and-scripts.md](references/hooks-and-scripts.md). Send it and wait for the audio.
+3. Plan one prop per beat: [references/style-3d.md](references/style-3d.md).
+4. Render:
+
+```bash
+cd scripts && npm install three && cd ..
+python scripts/timing.py voice.wav script.txt beats.json     # read the printed times
+python scripts/studio_render.py scenes.json beats.json voice.wav out --stills 1,4,8   # check
+python scripts/studio_render.py scenes.json beats.json voice.wav out.mp4
+```
+
+Set each scene's `end` in `scenes.json` from the printed line times.
+Caption styles: `paper`, `boxed`, `tiles`. `studio.html` is a starter: it draws cards, a mascot,
+confetti, moods and camera moves. Add topic-specific 3D props in it for each new reel.
+It has no depth of field, motion blur or modelled props yet. Say so rather than promising parity.
+
+The sections below are for copying or editing an existing reel.
 
 Python + Playwright + ffmpeg. No Remotion needed.
 

@@ -1,0 +1,6 @@
+{"title":["Stop watching","start building"],"titleUntil":2.6,"captions":"paper",
+ "scenes":[
+  {"end":2.8,"mood":"alarm","cards":[{"title":"TUTORIALS","big":"STOP","small":"khud banao"}]},
+  {"end":6,"cards":[{"title":"GITHUB","big":"BUILD","small":"your own X"}]},
+  {"end":9.5,"cards":[{"title":"01","big":"GIT","small":"apna"},{"title":"02","big":"DOCKER","small":"apna"},{"title":"03","big":"AI","small":"apna model"}]},
+  {"end":13,"mood":"free","cards":[{"title":"COMMENT","big":"BUILD","small":"link bhej dunga","accent":"#1f8f55"}]}]}
