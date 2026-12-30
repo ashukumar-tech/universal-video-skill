@@ -113,3 +113,7 @@ photos needed. Build the one they pick. Use only sourced facts.
 - Do not alter a real person's face or body, or place them into a realistic scene they were not in.
 - Do not commit photos, reels, or cut-outs to a public repo.
 - Ask for permission to reuse another creator's reel; do not imply an official brand post.
+
+## 3D template
+
+For a full 3D reel, start from `templates/3d-reel/` (read its README.md and [references/finishing.md](references/finishing.md)). Write new 3D scenes and a new set for every video.

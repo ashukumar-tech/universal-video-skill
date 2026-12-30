@@ -1,0 +1,294 @@
+{
+ "brand": "ARNZO",
+ "fps": 24,
+ "scenes": [
+  {
+   "say": "अभी तक AI से वही घिसी-पिटी website बनवा रहे हो?",
+   "caption": [
+    "abhi tak AI se wahi",
+    "ghisi-pitti",
+    "website?"
+   ],
+   "chip": "",
+   "camera": [
+    [
+     2.5,
+     4,
+     19,
+     3.4
+    ],
+    [
+     -0.8,
+     3.4,
+     16,
+     3.2
+    ]
+   ],
+   "lift": 0.75
+  },
+  {
+   "say": "Design वही, colour वही, फिर भी एक सस्ती लगती है और एक premium!",
+   "caption": [
+    "design wahi, colour wahi",
+    "sasti vs premium",
+    ""
+   ],
+   "chip": "",
+   "camera": [
+    [
+     -2,
+     4.5,
+     17,
+     2.6
+    ],
+    [
+     1.5,
+     3.2,
+     15,
+     2.8
+    ]
+   ],
+   "lift": 0.75
+  },
+  {
+   "say": "पहले site का audit: बारह check, score चौबीस में से।",
+   "caption": [
+    "pehle site ka",
+    "audit",
+    "score /24"
+   ],
+   "chip": "12 checks",
+   "camera": [
+    [
+     1.6,
+     4,
+     18,
+     3.4
+    ],
+    [
+     -1,
+     3.8,
+     16.5,
+     3.3
+    ]
+   ],
+   "lift": 0.75
+  },
+  {
+   "say": "चलो, एक movie ticket site को premium बनाते हैं।",
+   "caption": [
+    "chalo banate hain",
+    "movie ticket site",
+    "premium"
+   ],
+   "chip": "demo site",
+   "camera": [
+    [
+     -3,
+     3,
+     17,
+     2.8
+    ],
+    [
+     1.6,
+     4,
+     15.5,
+     2.8
+    ]
+   ],
+   "lift": 0.75
+  },
+  {
+   "say": "Loading पर खाली screen नहीं, poster का skeleton।",
+   "caption": [
+    "loading pe blank nahi",
+    "poster skeleton",
+    ""
+   ],
+   "chip": "① skeleton loading",
+   "camera": [
+    [
+     1.8,
+     3.6,
+     17,
+     3.5
+    ],
+    [
+     -1,
+     3.8,
+     15.5,
+     3.5
+    ]
+   ],
+   "lift": 0.75
+  },
+  {
+   "say": "Show time बदलो, तो highlight फिसलकर जाए।",
+   "caption": [
+    "show time badlo",
+    "highlight fisle",
+    ""
+   ],
+   "chip": "② sliding marker",
+   "camera": [
+    [
+     -2,
+     5,
+     19,
+     3.3
+    ],
+    [
+     1.4,
+     3.6,
+     17,
+     3.3
+    ]
+   ],
+   "lift": 0.75
+  },
+  {
+   "say": "Seat चुनो, तो price गिनते हुए बढ़े।",
+   "caption": [
+    "seat chuno",
+    "price badhe",
+    "ginte hue"
+   ],
+   "chip": "③ count-up price",
+   "camera": [
+    [
+     3,
+     8,
+     18,
+     2.4
+    ],
+    [
+     -1.5,
+     6,
+     17.5,
+     2.6
+    ]
+   ],
+   "lift": 1.25
+  },
+  {
+   "say": "Pay दबाओ, तो वही button progress बन जाए।",
+   "caption": [
+    "pay dabao",
+    "button = progress",
+    ""
+   ],
+   "chip": "④ button progress",
+   "camera": [
+    [
+     -2.4,
+     4.5,
+     18,
+     3.2
+    ],
+    [
+     0.8,
+     3.4,
+     16,
+     3.2
+    ]
+   ],
+   "lift": 0.75
+  },
+  {
+   "say": "गलती से seat हटा दी? एक tap में Undo।",
+   "caption": [
+    "galti se seat hata di?",
+    "ek tap undo",
+    ""
+   ],
+   "chip": "⑤ undo",
+   "camera": [
+    [
+     2,
+     4,
+     18,
+     2.8
+    ],
+    [
+     -1.5,
+     3.2,
+     16.5,
+     2.8
+    ]
+   ],
+   "lift": 1.25
+  },
+  {
+   "say": "कुछ नहीं मिला? तो खाली page नहीं, अगला रास्ता दिखाओ।",
+   "caption": [
+    "kuch nahi mila?",
+    "agla raasta",
+    "dikhao"
+   ],
+   "chip": "⑥ empty state",
+   "camera": [
+    [
+     -2,
+     3.2,
+     18,
+     3
+    ],
+    [
+     1,
+     3.8,
+     17,
+     3
+    ]
+   ],
+   "lift": 1.25
+  },
+  {
+   "say": "ये सब हमने एक skill file में डालकर GitHub पर रख दिया है।",
+   "caption": [
+    "ye sab ek skill file mein",
+    "github pe",
+    "rakh diya"
+   ],
+   "chip": "free skill file",
+   "camera": [
+    [
+     2,
+     6,
+     19,
+     3.5
+    ],
+    [
+     -1,
+     4.5,
+     17,
+     3.5
+    ]
+   ],
+   "lift": 1.25
+  },
+  {
+   "say": "Link चाहिए? Comment करो PREMIUM!",
+   "caption": [
+    "link chahiye? comment karo",
+    "premium",
+    ""
+   ],
+   "chip": "",
+   "camera": [
+    [
+     -1.5,
+     3.5,
+     18,
+     3.2
+    ],
+    [
+     0,
+     4,
+     16,
+     3.2
+    ]
+   ],
+   "lift": 0.75
+  }
+ ]
+}

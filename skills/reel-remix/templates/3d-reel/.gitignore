@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+frames/
+starts.json
+sfx.wav
+sheet.jpg
+*.mp3
+*.mp4

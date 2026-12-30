@@ -40,3 +40,21 @@ Loop: end so the last frame leads back into the title card.
 2. Script in `[start-end] line` form, one sentence per line (this is `script.txt`).
 3. Voice direction for Gemini: "Energetic Indian male, natural Hinglish, fast reel style, short pause after every line."
 4. Wait for the audio before rendering.
+
+## Curiosity hooks (speak to what the viewer is doing now)
+
+| Shape | Example |
+| --- | --- |
+| Still doing it | "अभी तक जॉब ढूंढ रहे हो?" |
+| Same input, different result | "Design वही, colour वही... फिर एक सस्ती और एक premium क्यों?" |
+| Hidden mistake | "Website अच्छी है... फिर भी लोग 3 second में क्यों भाग जाते हैं?" (no number unless sourced) |
+| Before you do it | "Resume भेजने से पहले ये एक चीज़ देख लो।" |
+| Withheld item | "छठा वाला लोग सबसे ज़्यादा भूलते हैं।" |
+
+Make the viewer curious:
+- Open a question in line 1 and answer it only after the middle of the reel.
+- Never name the tool or answer in the hook.
+- Tease once mid-reel ("पर असली चीज़ अभी बाकी है"), then deliver it. Never tease something that is not in the video.
+- First line: 12 words or fewer, shown on screen from frame 1.
+
+Write 5 hooks, score each 1-5 on: about the viewer, open question, concrete, true. Use the highest total and show the other two best.
