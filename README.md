@@ -176,6 +176,7 @@ Yes — released under the [MIT License](LICENSE). Note that Remotion itself has
   <a href="https://github.com/ashukumar-tech/universal-horror-reel-skill">universal-horror-reel-skill</a> •
   <a href="https://github.com/ashukumar-tech/universal-game-skill">universal-game-skill</a> •
   <a href="https://github.com/ashukumar-tech/antigravity-unlimited-kit">antigravity-unlimited-kit</a> •
-  <a href="https://github.com/ashukumar-tech/universal-seo-skill">universal-seo-skill</a><br />
+  <a href="https://github.com/ashukumar-tech/universal-seo-skill">universal-seo-skill</a> •
+  <a href="https://github.com/ashukumar-tech/premium-site-audit-skill">premium-site-audit-skill</a><br />
   <sub>If this repo helped you ship better videos or level up your AI workflow, drop a ⭐ <strong>Star</strong>!</sub>
 </p>
