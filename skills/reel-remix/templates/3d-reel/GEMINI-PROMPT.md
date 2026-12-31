@@ -9,6 +9,7 @@ Clone https://github.com/ashukumar-tech/universal-video-skill. Read completely, 
 skills/reel-remix/references/hooks-and-scripts.md
 skills/reel-remix/references/finishing.md
 skills/reel-remix/templates/3d-reel/ (README.md, scenes.html, timeline.json, make.py)
+skills/reel-remix/templates/3d-shop-example/scenes.html (the quality bar: learn it, do not copy it)
 Install what the README lists. Render the example with --stills and look at sheet.jpg:
 that is the minimum quality.
 
