@@ -1,7 +1,8 @@
 # Gemini prompt (Antigravity or Gemini CLI)
 
 Plain Gemini chat cannot render this. Use a coding agent that can run commands on your computer.
-Change only the TOPIC line and paste:
+Change the TOPIC line, attach a reel whose feel you like if you have one, and paste.
+Build one scene to full quality first and get an OK before building the rest.
 
 ```
 Clone https://github.com/ashukumar-tech/universal-video-skill. Read completely, before anything else:
@@ -19,9 +20,11 @@ TOPIC: <topic or GitHub repo link>
 3. Make the voiceover yourself as voice.mp3: energetic Indian male, natural Hinglish,
    fast reel style, short pause after every line. Speak every line, no timestamps.
    If you cannot create audio files here, give me the voice text and wait for my mp3.
+3b. Write the shot table from "Cinematic feel" in finishing.md and wait for my OK.
 4. Copy 3d-reel to a new folder. One timeline.json entry per spoken line. Rewrite every sc[n]
    block with NEW 3D objects for that line, and a NEW set and colours chosen from the topic.
-5. Run make.py voice.mp3 --stills, open sheet.jpg and check every item in finishing.md.
+5. Run make.py voice.mp3 --stills, open sheet.jpg and check every item in finishing.md, including 3 frames per scene
+   (seek start, middle and end of each scene).
    Fix and repeat until all pass. Show me the sheet.
 6. Render the full video. Watch it once for audio timing; fix with "starts" in timeline.json.
 
