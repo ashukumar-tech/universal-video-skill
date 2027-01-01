@@ -102,7 +102,8 @@ universal-video-skill/
 │   ├── 07-landscape-16x9.md    # 1920x1080 YouTube & GitHub README demos
 │   ├── 08-papercut-collage-style.md      # Tactile Paper-Cut collage & stop-motion kit
 │   ├── 09-visual-archetypes-and-audio.md # 10 viral archetypes + local TTS/SFX engine
-│   └── 10-viral-hooks-vault.md           # 8 proven viral hooks & daily Reel engine
+│   ├── 10-viral-hooks-vault.md           # 8 proven viral hooks & daily Reel engine
+│   └── 11-premium-product-showcase.md    # iPhone-framed 3D product showcase spec
 ├── templates/                  # 7 drop-in Remotion React/TypeScript components
 │   ├── BackgroundGrid.tsx      # Drifting subtle grid + ambient radial glow
 │   ├── KineticTitle.tsx        # Staggered badge + hero headline + subtitle

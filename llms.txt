@@ -25,6 +25,7 @@
 - [references/08-papercut-collage-style.md](references/08-papercut-collage-style.md): Tactile Paper-Cut collage style, stop-motion wiggle, editorial fonts, texture generator.
 - [references/09-visual-archetypes-and-audio.md](references/09-visual-archetypes-and-audio.md): 10 viral visual archetypes + zero-cost local TTS (`Kokoro`, `edge-tts`, `IndicF5`, `Chatterbox`, `Qwen3-TTS`), `faster-whisper` sync, procedural SFX.
 - [references/10-viral-hooks-vault.md](references/10-viral-hooks-vault.md): 8 proven viral hook formulas & daily GitHub trend-to-Reel workflow.
+- [references/11-premium-product-showcase.md](references/11-premium-product-showcase.md): iPhone-framed premium product showcase spec with 6 cinematic layers and exploded 3D view.
 
 ## Templates (Remotion + TypeScript)
 

@@ -2,6 +2,11 @@
 
 All notable changes to `universal-video-skill` are documented here.
 
+## [2.1.0] — 2027-01-01
+
+### Added
+- **Premium Product Showcase** spec (`references/11-premium-product-showcase.md`): iPhone 16 Pro frame, 6 cinematic layers, exploded 3D view, performance and SEO rules.
+
 ## [2.0.0] — 2026-12-27
 
 ### Added
